@@ -2,6 +2,10 @@ import XCTest
 
 final class Tests: XCTestCase {
 	func testDarkMode() {
+		guard runAppleScript(#"tell application "System Events" to get name"#) == "System Events" else {
+			return
+		}
+
 		let initialMode = DarkMode.isEnabled
 
 		DarkMode.isEnabled = true
